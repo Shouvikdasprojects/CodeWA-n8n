@@ -882,6 +882,14 @@ Contributions are welcome: fixes, new operations and documentation.
 4. Use a [Conventional Commits](https://www.conventionalcommits.org/) title such as `feat: ...` or `fix: ...`. CI lints it, and the release version and changelog are derived from it.
 5. Open a pull request describing what changed and the CodeWA version you tested against.
 
+## 👥 Contributors
+
+Thanks to everyone who contributes to **CodeWA n8n Nodes**! Read our [Contributing Guide](./CONTRIBUTING.md), [Code of Conduct](./CODE_OF_CONDUCT.md), and [Security Policy](./SECURITY.md).
+
+<a href="https://github.com/Shouvikdasprojects/CodeWA-n8n/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Shouvikdasprojects/CodeWA-n8n" alt="CodeWA n8n Contributors" />
+</a>
+
 ## Resources
 
 - [CodeWA Project](https://github.com/Shouvikdasprojects/CodeWA): the WhatsApp API Gateway these nodes connect to
