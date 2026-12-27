@@ -1,0 +1,70 @@
+{
+  "name": "@shouvikdasprojects/n8n-nodes-codewa",
+  "version": "1.0.0",
+  "description": "n8n community nodes for CodeWA WhatsApp API Gateway",
+  "author": {
+    "name": "Shouvik Das",
+    "email": "shouvikdaswork@gmail.com"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "whatsapp",
+    "codewa",
+    "messaging",
+    "automation"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/Shouvikdasprojects/CodeWA-n8n",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shouvikdasprojects/CodeWA-n8n.git"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc && node scripts/copy-icons.mjs",
+    "dev": "tsc --watch",
+    "format": "prettier --write \"credentials/**/*.ts\" \"nodes/**/*.ts\" \"index.ts\"",
+    "format:check": "prettier --check \"credentials/**/*.ts\" \"nodes/**/*.ts\" \"index.ts\"",
+    "lint": "eslint credentials nodes index.ts --ext .ts",
+    "check:openwa": "node scripts/check-openwa-contract.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/OpenWaApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/OpenWa/OpenWa.node.js",
+      "dist/nodes/OpenWaTrigger/OpenWaTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.4.1",
+    "@commitlint/config-conventional": "^20.4.1",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^8.65.0",
+    "@typescript-eslint/parser": "^8.65.0",
+    "eslint": "^8.56.0",
+    "husky": "^9.1.7",
+    "n8n-workflow": "^1.22.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.3.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

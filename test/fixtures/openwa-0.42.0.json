@@ -1,0 +1,271 @@
+{
+  "version": "0.42.0",
+  "commit": "e16fa522ed5bd6920e995140adaa9d5a276cab1d",
+  "repository": "rmyndharis/OpenWA",
+  "contract": {
+    "webhookEvents": [
+      "call.accepted", "call.missed", "call.received", "call.rejected", "chat.update", "event.response",
+      "group.join", "group.join_request", "group.leave", "group.update",
+      "message.ack", "message.edited", "message.failed", "message.reaction", "message.receipt",
+      "message.received", "message.revoked", "message.sent", "poll.vote", "presence.update",
+      "session.authenticated", "session.disconnected", "session.qr", "session.reconnect_loop",
+      "session.restriction", "session.status", "status.received"
+    ],
+    "webhookEventsBounds": {
+      "IsArray": [], "ArrayMinSize": [1], "ArrayMaxSize": [28]
+    },
+    "triggerWebhook": {
+      "create": {
+        "method": "POST",
+        "path": "sessions/:sessionId/webhooks",
+        "role": "ApiKeyRole.OPERATOR",
+        "capabilities": ["ApiKeyCapability.WEBHOOKS_WRITE", "ApiKeyCapability.MESSAGES_READ"]
+      },
+      "findBySession": {
+        "method": "GET",
+        "path": "sessions/:sessionId/webhooks",
+        "role": "ApiKeyRole.OPERATOR",
+        "capabilities": ["ApiKeyCapability.WEBHOOKS_READ"]
+      },
+      "findOne": {
+        "method": "GET",
+        "path": "sessions/:sessionId/webhooks/:id",
+        "role": "ApiKeyRole.OPERATOR",
+        "capabilities": ["ApiKeyCapability.WEBHOOKS_READ"]
+      },
+      "delete": {
+        "method": "DELETE",
+        "path": "sessions/:sessionId/webhooks/:id",
+        "role": "ApiKeyRole.OPERATOR",
+        "capabilities": ["ApiKeyCapability.WEBHOOKS_WRITE"]
+      },
+      "fields": {
+        "url": { "MaxCodePoints": [2048] },
+        "secret": { "MinLength": [16], "MaxCodePoints": [255] },
+        "headers": {},
+        "filters": {},
+        "retryCount": { "Min": [0], "Max": [5] }
+      },
+      "signing": [
+        "X-OpenWA-Delivery-Id",
+        "X-OpenWA-Event",
+        "X-OpenWA-Idempotency-Key",
+        "X-OpenWA-Retry-Count",
+        "X-OpenWA-Signature",
+        "sha256"
+      ],
+      "filterFields": [
+        "body",
+        "chatId",
+        "fromMe",
+        "hasMedia",
+        "isGroup",
+        "kind",
+        "mentions",
+        "recipient",
+        "sender",
+        "type"
+      ],
+      "filterConditions": 20
+    },
+    "messageListPath": "sessions/:sessionId/messages",
+    "messageListQueries": [
+      "after", "chatId", "direction", "from", "inlineMedia", "limit", "messageId",
+      "offset", "orderBy", "since", "type", "until"
+    ],
+    "idempotentSendPaths": [
+      "click-button", "forward", "reply", "send-album", "send-audio", "send-contact", "send-document",
+      "send-image", "send-location", "send-poll", "send-sticker", "send-template", "send-text", "send-video"
+    ],
+    "sendIdempotencyKey": {
+      "index": "UQ_send_idempotency_keys_session_apikey_key",
+      "columns": ["sessionId", "apiKeyId", "idempotencyKey"],
+      "unique": true,
+      "fields": { "sessionId": "string", "apiKeyId": "string", "idempotencyKey": "string" }
+    },
+    "messageWriteRoles": {
+      "batch/:batchId/cancel": "ApiKeyRole.OPERATOR",
+      "click-button": "ApiKeyRole.OPERATOR",
+      "delete": "ApiKeyRole.OPERATOR",
+      "edit": "ApiKeyRole.OPERATOR",
+      "forward": "ApiKeyRole.OPERATOR",
+      "pin": "ApiKeyRole.OPERATOR",
+      "react": "ApiKeyRole.OPERATOR",
+      "reply": "ApiKeyRole.OPERATOR",
+      "send-album": "ApiKeyRole.OPERATOR",
+      "send-audio": "ApiKeyRole.OPERATOR",
+      "send-bulk": "ApiKeyRole.OPERATOR",
+      "send-contact": "ApiKeyRole.OPERATOR",
+      "send-document": "ApiKeyRole.OPERATOR",
+      "send-image": "ApiKeyRole.OPERATOR",
+      "send-location": "ApiKeyRole.OPERATOR",
+      "send-poll": "ApiKeyRole.OPERATOR",
+      "send-sticker": "ApiKeyRole.OPERATOR",
+      "send-template": "ApiKeyRole.OPERATOR",
+      "send-text": "ApiKeyRole.OPERATOR",
+      "send-video": "ApiKeyRole.OPERATOR",
+      "star": "ApiKeyRole.OPERATOR",
+      "unpin": "ApiKeyRole.OPERATOR",
+      "vote-poll": "ApiKeyRole.OPERATOR"
+    },
+    "sendText": {
+      "method": "POST",
+      "path": "sessions/:sessionId/messages/send-text",
+      "role": "ApiKeyRole.OPERATOR"
+    },
+    "sendTemplate": {
+      "method": "POST",
+      "path": "sessions/:sessionId/messages/send-template",
+      "role": "ApiKeyRole.OPERATOR",
+      "chatScoped": "fenced",
+      "idempotent": true,
+      "capabilities": ["ApiKeyCapability.MESSAGES_SEND", "ApiKeyCapability.TEMPLATES_READ"]
+    },
+    "statusPath": "sessions/:sessionId/status",
+    "statusIdempotentSendPaths": ["send-image", "send-text", "send-video", "send-voice"],
+    "groupCreate": {
+      "method": "POST",
+      "path": "sessions/:sessionId/groups",
+      "role": "ApiKeyRole.OPERATOR",
+      "idempotent": true
+    },
+    "sendAlbum": {
+      "method": "POST",
+      "path": "sessions/:sessionId/messages/send-album",
+      "role": "ApiKeyRole.OPERATOR",
+      "chatScoped": "fenced",
+      "items": {
+        "IsArray": [],
+        "ArrayMinSize": [2],
+        "ArrayMaxSize": [30],
+        "IsObject": [{ "each": true }],
+        "ValidateNested": [{ "each": true }]
+      },
+      "itemFields": {
+        "url": { "IsOptional": [], "IsMediaUrl": [] },
+        "base64": { "IsOptional": [], "IsString": [] },
+        "mimetype": { "IsOptional": [], "IsString": [] },
+        "filename": { "IsOptional": [], "IsString": [], "MaxLength": [255] },
+        "caption": { "IsOptional": [], "IsString": [], "MaxLength": [1024] }
+      },
+      "response": { "albumId": "string", "messages": "MessageResponseDto[]" },
+      "partialSendCode": "ALBUM_PARTIALLY_SENT"
+    },
+    "incomingAlbumAndHdFields": {
+      "album": "{ id: string; index?: number }",
+      "hdCopyOf": "string"
+    },
+    "incomingAdReferralField": {
+      "adReferral": "AdReferral"
+    },
+    "adReferralFields": {
+      "automatedGreetingMessageShown": "boolean",
+      "body": "string",
+      "conversionSource": "string",
+      "ctwaClid": "string",
+      "entryPointConversionApp": "string",
+      "entryPointConversionExternalMedium": "string",
+      "entryPointConversionExternalSource": "string",
+      "entryPointConversionSource": "string",
+      "greetingMessageBody": "string",
+      "mediaType": "'image' | 'video'",
+      "showAdAttribution": "boolean",
+      "sourceApp": "string",
+      "sourceId": "string",
+      "sourceType": "string",
+      "sourceUrl": "string",
+      "thumbnailUrl": "string",
+      "title": "string"
+    },
+    "contactGetLid": {
+      "method": "GET", "path": "sessions/:sessionId/contacts/:number/lid", "role": "ApiKeyRole.OPERATOR"
+    },
+    "messageGetReceipts": {
+      "method": "GET", "path": "sessions/:sessionId/messages/:chatId/:messageId/receipts", "chatScoped": "fenced"
+    },
+    "chatHistoryForwardedFields": { "forwardingScore": "number", "isForwarded": "boolean" },
+    "accountRestrictionKinds": ["reachout_timelock", "tos_block", "proxy_block", "passkey_required"],
+    "sendMediaFields": {
+      "filename": { "IsOptional": [], "IsString": [], "MaxLength": [255] },
+      "caption": { "IsOptional": [], "IsString": [], "MaxLength": [1024] }
+    },
+    "maxSessionConfigBytes": 16384,
+    "sessionConfigKeys": ["autoRejectCalls", "linkPreview", "maxReconnectAttempts", "quietHours", "reconnectBaseDelay"],
+    "sessionGetProxy": {
+      "method": "GET", "path": "sessions/:sessionId/proxy", "role": "ApiKeyRole.ADMIN", "unscoped": true
+    },
+    "sessionStart": {
+      "method": "POST", "path": "sessions/:sessionId/start", "role": "ApiKeyRole.OPERATOR", "queries": ["relink"]
+    },
+    "sessionCredentialsMissing": {
+      "baseClass": "ConflictException",
+      "statusCode": "HttpStatus.CONFLICT",
+      "code": "SESSION_CREDENTIALS_ON_OTHER_NODE"
+    },
+    "sessionCredentialsSuperseded": {
+      "baseClass": "ConflictException",
+      "statusCode": "HttpStatus.CONFLICT",
+      "code": "SESSION_CREDENTIALS_SUPERSEDED"
+    },
+    "sessionPushNameMaxLength": 100,
+    "catalogSendProductSsrf": "clientFacingSsrfError",
+    "sessionsOverviewFields": { "memoryUsage": "SessionMemoryUsageDto" },
+    "chatSummaryFields": { "phone": "string" },
+    "bulkMessages": { "IsArray": [], "ArrayMaxSize": [100], "IsObject": [{ "each": true }] },
+    "groupMemberLabel": {
+      "method": "PUT", "path": "sessions/:sessionId/groups/:groupId/member-label", "role": "ApiKeyRole.OPERATOR",
+      "fields": { "label": { "IsString": [], "Matches": ["^[\\s\\S]{0,30}$", ""] } }
+    },
+    "customLinkPreview": {
+      "url": { "IsString": [], "IsNotEmpty": [], "MaxLength": [2048] },
+      "title": { "IsString": [], "IsNotEmpty": [], "MaxLength": [256] },
+      "description": { "IsOptional": [], "IsString": [], "MaxLength": [1024] },
+      "thumbnailUrl": { "IsOptional": [], "IsMediaUrl": [] },
+      "thumbnailBase64": { "IsOptional": [], "IsString": [] }
+    },
+    "search": {
+      "method": "GET", "path": "search", "role": "ApiKeyRole.OPERATOR",
+      "queries": ["chatId", "dateFrom", "dateTo", "direction", "from", "limit", "match", "offset", "q", "sessionId", "type"],
+      "fields": {
+        "q": { "IsString": [], "IsNotEmpty": [], "MaxLength": [1000], "NoNulCharacter": [] },
+        "match": { "IsOptional": [], "IsIn": [["word", "contains"]] },
+        "sessionId": { "IsOptional": [], "IsString": [], "NoNulCharacter": [] },
+        "chatId": { "IsOptional": [], "IsString": [], "NoNulCharacter": [] },
+        "from": { "IsOptional": [], "IsString": [], "NoNulCharacter": [] },
+        "type": { "IsOptional": [], "IsString": [], "NoNulCharacter": [] }
+      }
+    },
+    "redrive": {
+      "method": "POST", "path": "webhooks/delivery-failures/redrive", "role": "ApiKeyRole.ADMIN",
+      "capabilities": ["ApiKeyCapability.WEBHOOKS_WRITE"],
+      "responseStatuses": [200, 403, 503],
+      "outOfScopeError": "ForbiddenException",
+      "fields": {
+        "sessionId": { "IsOptional": [], "IsString": [], "MinLength": [1], "MaxLength": [128] },
+        "webhookId": { "IsOptional": [], "IsString": [], "MaxLength": [128] },
+        "ids": { "IsOptional": [], "IsArray": [], "ArrayMaxSize": [500], "IsString": [{ "each": true }], "MaxLength": [128, { "each": true }] },
+        "limit": { "IsOptional": [], "IsInt": [], "Min": [1], "Max": [500] }
+      }
+    },
+    "apiKeyCapabilities": [
+      "messages:read", "messages:send", "messages:edit", "messages:delete", "messages:moderate",
+      "chats:read", "chats:manage", "contacts:read", "contacts:write", "groups:read", "groups:manage", "groups:invite",
+      "sessions:read", "sessions:create", "sessions:lifecycle", "sessions:pair", "sessions:config", "sessions:proxy",
+      "labels:read", "labels:write", "profile:write", "catalog:read", "catalog:send", "templates:read", "templates:write",
+      "webhooks:read", "webhooks:write", "automation:read", "automation:write", "channels:read", "channels:write",
+      "status:read", "status:send", "status:delete", "media:convert", "calls:manage", "search:read", "events:read",
+      "audit:read", "stats:read", "settings:read", "infra:read", "infra:write", "plugins:read", "plugins:write",
+      "integrations:manage", "apikeys:manage"
+    ],
+    "apiKeyDeniedPermissions": {
+      "IsOptional": [], "IsArray": [], "ArrayMaxSize": [47], "IsString": [{ "each": true }],
+      "ArrayUnique": [], "IsEnum": ["ApiKeyCapability", { "each": true }]
+    },
+    "apiKeyListLimits": {
+      "allowedIps": { "ArrayMaxSize": [2000] },
+      "allowedSessions": { "ArrayMaxSize": [2000] },
+      "allowedChats": { "ArrayMaxSize": [2000] }
+    },
+    "apiKeyValidate": { "method": "POST", "path": "auth/validate", "capabilityAgnostic": true }
+  }
+}
