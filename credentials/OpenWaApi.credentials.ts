@@ -8,7 +8,7 @@ import type {
 export class OpenWaApi implements ICredentialType {
   name = 'openWaApi';
   displayName = 'OpenWA API';
-  documentationUrl = 'https://github.com/rmyndharis/OpenWA';
+  documentationUrl = 'https://github.com/Shouvikdasprojects/CodeWA';
   icon = { light: 'file:codewa.svg', dark: 'file:codewa.dark.svg' } as const;
 
   properties: INodeProperties[] = [

@@ -10,7 +10,7 @@ const snapshot = JSON.parse(
 // can carry any tag, a branch or a short id is another commit tomorrow, and CI writes these values into a file it
 // reads line by line.
 try {
-  assert.equal(snapshot.repository, 'rmyndharis/OpenWA', 'the fixture names another repository');
+  assert.equal(snapshot.repository, 'Shouvikdasprojects/CodeWA', 'the fixture names another repository');
   assert.match(snapshot.version, /^\d+\.\d+\.\d+$/, 'the fixture names no release version');
   assert.match(snapshot.commit, /^[0-9a-f]{40}$/, 'the fixture pins no full commit id in lower case');
 } catch (error) {

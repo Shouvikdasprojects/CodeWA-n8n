@@ -1,7 +1,7 @@
 {
   "version": "0.33.0",
   "commit": "ec81103a29c669e3983b84dc15d94ddf1325e6a7",
-  "repository": "rmyndharis/OpenWA",
+  "repository": "Shouvikdasprojects/CodeWA",
   "contract": {
     "webhookEvents": [
       "call.accepted", "call.missed", "call.received", "call.rejected", "event.response",
